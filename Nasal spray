@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>การใช้ยาพ่นจมูกอย่างถูกต้อง | สื่อการสอนด้านสุขภาพ</title>
+  <!-- โหลด Tailwind CSS สำหรับเลย์เอาต์และ Responsive -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- โหลดฟอนต์ภาษาไทย Sarabun และ Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'Sarabun', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#f2f9fb',
+              100: '#e0f2f6',
+              500: '#0e8ea8',
+              600: '#0b7288',
+              700: '#0d5c6e',
+            },
+            mint: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+      background-color: #f4f9fb;
+      color: #1e293b;
+    }
+
+    /* เอฟเฟกต์การ์ดแบบนุ่มนวล */
+    .soft-card {
+      background: #ffffff;
+      border: 1px solid #dcecf1;
+      box-shadow: 0 6px 24px -10px rgba(13, 92, 110, 0.12);
+    }
+
+    /* ปรับแต่งการพิมพ์ / บันทึกเป็น PDF สำหรับแจกผู้ป่วย */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .soft-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+
+      section {
+        break-inside: avoid;
+        margin-bottom: 14pt !important;
+      }
+
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- แถบนำทางด้านบน (Sticky Header) -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sky-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <!-- ไอคอน SVG สเปรย์พ่นจมูก -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4H9V3zm1 4h4l1 4v8a2 2 0 01-2 2h-2a2 2 0 01-2-2v-8l1-4zm5 2l4-2m-4 4l5 1"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <p class="text-sm sm:text-base font-bold text-slate-900 truncate">การใช้ยาพ่นจมูกอย่างถูกต้อง</p>
+          <p class="text-[11px] text-teal-700 hidden sm:block">สื่อการสอนสำหรับผู้ป่วยและนักศึกษาสายสุขภาพ</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600" aria-label="เมนูหลัก">
+        <a href="#types" class="hover:text-teal-700 transition">ประเภทของยา</a>
+        <a href="#steps" class="hover:text-teal-700 transition">ขั้นตอนการใช้</a>
+        <a href="#diagram" class="hover:text-teal-700 transition">แผนภาพทิศทาง</a>
+        <a href="#dos-donts" class="hover:text-teal-700 transition">ข้อผิดพลาด</a>
+        <a href="#storage" class="hover:text-teal-700 transition">การเก็บรักษา</a>
+        <a href="#quiz" class="hover:text-teal-700 transition">แบบทดสอบ</a>
+      </nav>
+
+      <button
+        type="button"
+        onclick="window.print()"
+        class="inline-flex items-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 shadow-sm transition shrink-0 cursor-pointer"
+        aria-label="พิมพ์หรือบันทึกเป็น PDF"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0h12v4H6v-4z"/>
+        </svg>
+        <span>พิมพ์ / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
+
+    <!-- ส่วนหัวเรื่อง (Hero) -->
+    <section class="soft-card rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-white via-sky-50/70 to-teal-50/70">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100/90 text-teal-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+            คู่มือปฏิบัติทางคลินิกเบื้องต้น (Patient &amp; Student Guide)
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+            การใช้ยาพ่นจมูกอย่างถูกต้อง
+          </h1>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            พ่นให้ถูกตำแหน่ง ออกฤทธิ์เต็มที่ ลดการระคายเคือง และป้องกันเลือดกำเดาไหล เรียนรู้ครบทั้งประเภทของยา ขั้นตอนทีละขั้น แผนภาพกายวิภาค และแบบทดสอบทบทวนความรู้
+          </p>
+          <div class="no-print flex flex-wrap gap-3 pt-1">
+            <a href="#steps" class="rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold px-5 py-2.5 transition">
+              เริ่มเรียนทีละขั้นตอน
+            </a>
+            <a href="#quiz" class="rounded-xl bg-white hover:bg-slate-50 text-teal-800 border border-teal-200 text-sm font-semibold px-5 py-2.5 transition">
+              ทำแบบทดสอบ 5 ข้อ
+            </a>
+          </div>
+        </div>
+
+        <!-- กล่องสรุปจุดสำคัญ -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3">
+          <div class="rounded-2xl bg-white/90 border border-sky-100 p-4">
+            <p class="text-xs font-semibold text-sky-700">หัวใจสำคัญที่สุด</p>
+            <p class="text-sm font-bold text-slate-900 mt-1">ชี้ปลายขวดไปทาง "หางตา"</p>
+            <p class="text-xs text-slate-500 mt-0.5">หลีกเลี่ยงการพ่นอัดผนังกั้นกลางจมูก</p>
+          </div>
+          <div class="rounded-2xl bg-white/90 border border-teal-100 p-4">
+            <p class="text-xs font-semibold text-teal-700">ท่าทางที่เหมาะสม</p>
+            <p class="text-sm font-bold text-slate-900 mt-1">ก้มศีรษะเล็กน้อย</p>
+            <p class="text-xs text-slate-500 mt-0.5">ไม่เงยหน้า และไม่สูดแรงจนลงคอ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. กล่องคำเตือนทางการแพทย์ (Disclaimer) -->
+    <section aria-label="คำเตือนทางการแพทย์" class="rounded-2xl border-l-4 border-amber-500 bg-amber-50/90 border border-amber-200 p-4 sm:p-5">
+      <div class="flex items-start gap-3">
+        <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">!</div>
+        <div class="space-y-1 text-sm text-amber-950">
+          <p class="font-bold">คำเตือนทางการแพทย์ (Medical Disclaimer)</p>
+          <p class="leading-relaxed">
+            ข้อมูลในเว็บไซต์นี้จัดทำขึ้นเพื่อเป็นสื่อการสอนและให้ความรู้เบื้องต้นเท่านั้น ไม่สามารถใช้แทนการวินิจฉัยหรือคำสั่งการรักษาเฉพาะบุคคลได้ ควรปรึกษาแพทย์หรือเภสัชกรก่อนเริ่มใช้ยา เปลี่ยนขนาดยา หรือหยุดยาทุกครั้ง
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. ภาพรวมและประเภทของยาพ่นจมูก -->
+    <section id="types" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 01</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ภาพรวมและประเภทของยาพ่นจมูก</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">แยกแยะกลไกและข้อควรระวังก่อนใช้งาน</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- สเปรย์สเตียรอยด์ -->
+        <article class="soft-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-sky-600">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">
+                กลุ่มต้านการอักเสบ
+              </span>
+              <span class="text-xs text-slate-400">ใช้ต่อเนื่อง</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">สเปรย์พ่นจมูกสเตียรอยด์</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              เช่น ฟลูติคาโซน (Fluticasone) หรือ โมเมทาโซน (Mometasone) ใช้ลดการอักเสบในโพรงจมูก รักษาโรคภูมิแพ้จมูกอักเสบ และริดสีดวงจมูก
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-sky-800 bg-sky-50/70 rounded-xl p-3">
+            <strong>ข้อควรรู้:</strong> มักต้องพ่นต่อเนื่องหลายวันถึงหลายสัปดาห์จึงออกฤทธิ์เต็มที่ ไม่ใช่ยาแก้คัดจมูกฉับพลัน
+          </div>
+        </article>
+
+        <!-- ยาหดหลอดเลือด -->
+        <article class="soft-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-rose-500">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">
+                ยาหดหลอดเลือด / ลดบวม
+              </span>
+              <span class="text-xs text-rose-600 font-semibold">จำกัดระยะเวลา</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">ยาหดหลอดเลือดลดอาการคัดจมูก</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              เช่น ออกซีเมตาโซลีน (Oxymetazoline) ทำให้หลอดเลือดหดตัว ลดบวมเร็ว บรรเทาอาการคัดจมูกเฉียบพลันได้ชั่วคราว
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-rose-900 bg-rose-50 rounded-xl p-3">
+            <strong>คำเตือนสำคัญ:</strong> ไม่ควรใช้ติดต่อกันเกิน 3–5 วัน (หรือตามแพทย์สั่ง) เสี่ยงเกิดภาวะคัดจมูกย้อนกลับ (<em>Rebound congestion</em> / Rhinitis medicamentosa)
+          </div>
+        </article>
+
+        <!-- น้ำเกลือล้าง/พ่นจมูก -->
+        <article class="soft-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-teal-600">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-bold">
+                สารละลายเกลือปราศจากเชื้อ
+              </span>
+              <span class="text-xs text-slate-400">ใช้เสริมได้</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">น้ำเกลือล้าง / พ่นจมูก</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ช่วยชะล้างสารก่อภูมิแพ้ ฝุ่นละออง และคราบน้ำมูกข้น เพิ่มความชุ่มชื้นให้เยื่อบุจมูก และช่วยให้ยาพ่นออกฤทธิ์ดีขึ้น
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-teal-900 bg-teal-50 rounded-xl p-3">
+            <strong>คำแนะนำ:</strong> หากใช้ร่วมกับสเปรย์สเตียรอยด์ ควรล้าง/พ่นน้ำเกลือและสั่งน้ำมูกเบา ๆ ก่อนพ่นยา
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ขั้นตอนการใช้ยาพ่นจมูกแบบ Step-by-step (8 ขั้นตอน) -->
+    <section id="steps" class="soft-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 02</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ขั้นตอนการใช้ยาพ่นจมูกแบบ Step-by-step</h2>
+        </div>
+        <div class="text-sm font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full self-start sm:self-auto" id="stepCounter">
+          ขั้นตอนที่ 1 / 8
+        </div>
+      </div>
+
+      <!-- แถบความคืบหน้า (Progress Bar) -->
+      <div class="no-print space-y-2">
+        <div class="w-full h-2.5 bg-sky-100 rounded-full overflow-hidden">
+          <div id="stepProgressBar" class="h-full bg-gradient-to-r from-sky-600 to-teal-500 rounded-full transition-all duration-300" style="width: 12.5%;"></div>
+        </div>
+        <!-- ปุ่มเลือกขั้นแบบรวดเร็ว -->
+        <div class="flex flex-wrap gap-1.5 pt-1" id="stepPills" role="tablist" aria-label="เลือกขั้นตอน"></div>
+      </div>
+
+      <!-- การ์ดแสดงขั้นตอนปัจจุบัน (หน้าจอปกติ / โต้ตอบ) -->
+      <div class="no-print rounded-2xl bg-gradient-to-br from-sky-50/80 to-teal-50/60 border border-sky-100 p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-start gap-5">
+          <div id="stepBadge" class="w-14 h-14 rounded-2xl bg-teal-600 text-white font-bold text-2xl flex items-center justify-center shrink-0 shadow-sm">
+            1
+          </div>
+          <div class="space-y-2 flex-1">
+            <h3 id="stepTitle" class="text-lg sm:text-xl font-bold text-slate-900"></h3>
+            <p id="stepDesc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+            <div id="stepTipBox" class="mt-3 rounded-xl bg-white border border-teal-200/80 px-4 py-3 text-xs sm:text-sm text-teal-900">
+              <strong class="text-teal-700">เคล็ดลับทางคลินิก:</strong> <span id="stepTip"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-sky-200/60">
+          <button
+            type="button"
+            id="prevStepBtn"
+            class="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 border border-slate-300 text-sm font-semibold px-4 py-2.5 transition cursor-pointer"
+          >
+            ← ขั้นก่อนหน้า
+          </button>
+          <button
+            type="button"
+            id="nextStepBtn"
+            class="inline-flex items-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold px-5 py-2.5 transition cursor-pointer"
+          >
+            ขั้นถัดไป →
+          </button>
+        </div>
+      </div>
+
+      <!-- รายการครบทั้ง 8 ขั้นตอนสำหรับโหมดพิมพ์ / อ่านภาพรวม -->
+      <div class="print-only hidden space-y-2">
+        <ol id="printStepsList" class="list-decimal list-inside space-y-1.5 text-sm text-slate-800"></ol>
+      </div>
+      <div class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1" id="allStepsGrid"></div>
+    </section>
+
+    <!-- 6. แผนภาพ SVG เชิงการศึกษา: ทิศทางปลายขวดที่ถูกต้อง vs ผิด -->
+    <section id="diagram" class="soft-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 03</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">แผนภาพตัดขวางโพรงจมูก: ทิศทางการพ่น</h2>
+          <p class="text-sm text-slate-600 mt-1">เปรียบเทียบทิศทางปลายขวดที่ถูกต้อง (ชี้ไปทางหางตา/ผนังด้านนอก) กับทิศทางที่ผิด</p>
+        </div>
+
+        <!-- ปุ่มสลับมุมมอง -->
+        <div class="no-print inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start" role="group" aria-label="สลับมุมมองแผนภาพ">
+          <button
+            type="button"
+            id="btnModeBoth"
+            class="diagram-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-teal-800 shadow-sm transition cursor-pointer"
+          >
+            เปรียบเทียบคู่
+          </button>
+          <button
+            type="button"
+            id="btnModeCorrect"
+            class="diagram-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+          >
+            เน้นแบบถูกต้อง
+          </button>
+          <button
+            type="button"
+            id="btnModeWrong"
+            class="diagram-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+          >
+            เน้นแบบที่ผิด
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 rounded-2xl bg-sky-50/60 border border-sky-100 p-3 sm:p-4">
+          <svg id="nasalSvg" viewBox="0 0 760 360" class="w-full h-auto rounded-xl bg-white border border-slate-200" role="img" aria-label="แผนภาพตัดขวางโพรงจมูกแสดงทิศทางการพ่นที่ถูกต้องและผิด">
+            <defs>
+              <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+              </marker>
+              <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+              </marker>
+            </defs>
+
+            <!-- ฝั่งซ้าย: ถูกต้อง -->
+            <g id="svgCorrectPanel">
+              <rect x="18" y="18" width="350" height="324" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+              <text x="38" y="48" font-size="16" font-weight="700" fill="#0f766e">✓ ถูกต้อง: ชี้ไปทางหางตา / ผนังด้านนอก</text>
+
+              <!-- โครงสร้างโพรงจมูกด้านนอก (สีฟ้าอ่อน) -->
+              <path d="M 70 155 Q 150 75 290 105 Q 335 120 342 185 Q 330 250 255 268 L 195 255" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <!-- ผนังกั้นกลางจมูก (Septum) แสดงให้เห็นว่าไม่ถูกพ่นอัด -->
+              <path d="M 120 265 Q 190 210 285 215" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+              <text x="215" y="238" font-size="11" fill="#475569">ผนังกั้นกลางจมูก (Septum)</text>
+
+              <!-- จุดหางตา (Outer canthus target) -->
+              <circle cx="282" cy="118" r="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+              <circle cx="282" cy="118" r="4" fill="#0d9488"/>
+              <text x="210" y="88" font-size="12" font-weight="700" fill="#0f766e">เป้าหมาย: หางตา / ผนังด้านนอก</text>
+
+              <!-- ขวดสเปรย์เอียงถูกต้อง -->
+              <g transform="translate(120, 298) rotate(-38)">
+                <rect x="-18" y="-12" width="36" height="58" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+                <rect x="-11" y="-24" width="22" height="14" rx="3" fill="#0d9488"/>
+                <path d="M -4 -24 L -4 -36 L 4 -36 L 4 -24 Z" fill="#115e59"/>
+              </g>
+
+              <!-- ละอองยาและลูกศร -->
+              <path d="M 152 252 L 268 134" stroke="#0d9488" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arrowGreen)"/>
+              <polygon points="154,250 250,115 292,162" fill="#14b8a6" opacity="0.22"/>
+              <text x="42" y="328" font-size="12" fill="#115e59">ละอองกระจายบนเยื่อบุจมูก ลดการระคายเคือง</text>
+            </g>
+
+            <!-- ฝั่งขวา: ผิด -->
+            <g id="svgWrongPanel">
+              <rect x="392" y="18" width="350" height="324" rx="16" fill="#fff1f2" stroke="#fecdd3" stroke-width="2"/>
+              <text x="412" y="48" font-size="16" font-weight="700" fill="#be123c">✕ ผิด: พ่นอัดผนังกั้นกลางจมูก</text>
+
+              <!-- โครงสร้างโพรงจมูก -->
+              <path d="M 444 155 Q 524 75 664 105 Q 709 120 716 185 Q 704 250 629 268 L 569 255" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+              <!-- ผนังกั้นกลางจมูกถูกพ่นอัด -->
+              <path d="M 494 265 Q 564 210 659 215" fill="none" stroke="#be123c" stroke-width="6" stroke-linecap="round"/>
+              <text x="582" y="238" font-size="11" font-weight="700" fill="#9f1239">เสี่ยงแผล / เลือดกำเดา</text>
+
+              <!-- ขวดสเปรย์ตั้งตรง/ชี้เข้าผนังกั้น -->
+              <g transform="translate(505, 302) rotate(-12)">
+                <rect x="-18" y="-12" width="36" height="58" rx="8" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/>
+                <rect x="-11" y="-24" width="22" height="14" rx="3" fill="#e11d48"/>
+                <path d="M -4 -24 L -4 -36 L 4 -36 L 4 -24 Z" fill="#881337"/>
+              </g>
+
+              <!-- ลูกศรพุ่งตรงชนผนังกั้น -->
+              <line x1="514" y1="262" x2="564" y2="225" stroke="#e11d48" stroke-width="3.5" marker-end="url(#arrowRed)"/>
+              <circle cx="572" cy="219" r="9" fill="#fda4af" opacity="0.75"/>
+              <text x="416" y="328" font-size="12" fill="#9f1239">อาจเกิดแผลถลอก ผนังกั้นทะลุ หรือเลือดกำเดาไหล</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="diagramCaptionBox" class="lg:col-span-4 rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+          <h3 id="diagramTitle" class="text-base font-bold text-slate-900">คำอธิบายมุมมองเปรียบเทียบ</h3>
+          <p id="diagramText" class="text-sm text-slate-600 leading-relaxed">
+            ใช้มือข้างตรงข้ามกับรูจมูกที่พ่น (เช่น ใช้มือขวาพ่นรูจมูกซ้าย) จะช่วยให้ปลายขวดเอียงเข้าหาผนังด้านนอกและหางตาได้ง่ายขึ้นโดยอัตโนมัติ
+          </p>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2 pt-2 border-t border-slate-200">
+            <li class="flex items-start gap-2">
+              <span class="text-teal-600 font-bold">•</span>
+              <span><strong>มือขวา → รูจมูกซ้าย</strong> (หรือมือซ้าย → รูจมูกขวา)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-600 font-bold">•</span>
+              <span>หลีกเลี่ยงการกดปลายขวดชิดขอบรูจมูกจนเกิดแรงเสียดสี</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ข้อผิดพลาดที่พบบ่อย (Do's & Don'ts) -->
+    <section id="dos-donts" class="space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 04</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ข้อผิดพลาดที่พบบ่อย (Do's &amp; Don'ts)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="soft-card rounded-2xl p-6 border-t-4 border-t-teal-600 space-y-3">
+          <h3 class="text-lg font-bold text-teal-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-sm">✓</span>
+            สิ่งที่ควรทำ (Do's)
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-2.5"><span class="text-teal-600 font-bold">•</span><span>ล้างมือและสั่งน้ำมูกเบา ๆ ก่อนพ่นยาทุกครั้ง</span></li>
+            <li class="flex gap-2.5"><span class="text-teal-600 font-bold">•</span><span>ก้มศีรษะเล็กน้อยและหายใจเข้าเบา ๆ พร้อมกดพ่น</span></li>
+            <li class="flex gap-2.5"><span class="text-teal-600 font-bold">•</span><span>ใช้มือข้างตรงข้ามกับรูจมูกเพื่อเล็งไปทางหางตา</span></li>
+            <li class="flex gap-2.5"><span class="text-teal-600 font-bold">•</span><span>เช็ดปลายขวดด้วยกระดาษทิชชูสะอาดและปิดฝาหลังใช้</span></li>
+          </ul>
+        </div>
+
+        <div class="soft-card rounded-2xl p-6 border-t-4 border-t-rose-500 space-y-3">
+          <h3 class="text-lg font-bold text-rose-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-sm">✕</span>
+            สิ่งที่ไม่ควรทำ (Don'ts)
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-2.5"><span class="text-rose-600 font-bold">•</span><span><strong>เงยหน้าพ่น:</strong> ทำให้ยาไหลลงคอและลดการเกาะติดที่โพรงจมูก</span></li>
+            <li class="flex gap-2.5"><span class="text-rose-600 font-bold">•</span><span><strong>สูดแรงเกินไป:</strong> ดึงละอองยาลงลำคอ เกิดรสขมและระคายเคืองคอ</span></li>
+            <li class="flex gap-2.5"><span class="text-rose-600 font-bold">•</span><span><strong>พ่นอัดผนังกั้นกลางจมูก:</strong> เสี่ยงแผลถลอก เลือดกำเดาไหล หรือผนังกั้นทะลุ</span></li>
+            <li class="flex gap-2.5"><span class="text-rose-600 font-bold">•</span><span><strong>ใช้ขวดร่วมกับผู้อื่น:</strong> เสี่ยงแพร่กระจายเชื้อไวรัสและแบคทีเรีย</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. การเก็บรักษาและวันหมดอายุ -->
+    <section id="storage" class="soft-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 05</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">การเก็บรักษาและวันหมดอายุ</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-sky-50/70 border border-sky-100 p-4 space-y-1.5">
+          <p class="text-xs font-bold text-sky-800">อุณหภูมิและการจัดเก็บ</p>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            เก็บในที่แห้ง พ้นแสงแดดโดยตรงและพ้นมือเด็ก โดยทั่วไปเก็บที่อุณหภูมิห้อง (ไม่เกิน 25–30°C) เว้นแต่ฉลากยาระบุเป็นอย่างอื่น
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-teal-50/70 border border-teal-100 p-4 space-y-1.5">
+          <p class="text-xs font-bold text-teal-800">การดูแลปลายขวด</p>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            เช็ดหัวพ่นให้แห้งด้วยกระดาษทิชชูสะอาดและปิดฝาทุกครั้ง ห้ามใช้วัตถุแหลมแทงรูพ่นเพราะจะทำให้ละอองยาผิดเพี้ยน
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+          <p class="text-xs font-bold text-slate-800">การสังเกตหลังเปิดใช้</p>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            ยาบางชนิดมีอายุสั้นลงหลังเปิดใช้ (เช่น 1–3 เดือน หรือตามระบุ) ให้จดวันที่เปิดใช้ลงบนขวดและตรวจสอบวันหมดอายุบนฉลากจริง
+          </p>
+        </div>
+      </div>
+
+      <!-- ช่องสำหรับผู้ใช้ / เภสัชกรปรับตามฉลากยาจริง -->
+      <div class="rounded-2xl border border-dashed border-teal-400 bg-white p-4 sm:p-5">
+        <p class="text-sm font-bold text-teal-900 mb-3">บันทึกข้อมูลตามฉลากยาจริง (แก้ไขได้ก่อนพิมพ์แจกผู้ป่วย)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <label class="block">
+            <span class="text-xs text-slate-500">ชื่อยา / ความแรง</span>
+            <input type="text" placeholder="เช่น Mometasone 50 mcg" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-500">วันที่เปิดใช้</span>
+            <input type="text" placeholder="เช่น 23/12/2026" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-500">ควรทิ้งหลังเปิดใช้ / หมายเหตุ</span>
+            <input type="text" placeholder="เช่น ทิ้งหลังเปิดใช้ 2 เดือน" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. แบบทดสอบสั้น ๆ (Mini Quiz 5 ข้อ) -->
+    <section id="quiz" class="no-print soft-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 06</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">แบบทดสอบสั้น ๆ (Mini Quiz 5 ข้อ)</h2>
+          <p class="text-sm text-slate-600 mt-1">เลือกคำตอบเพื่อตรวจผลและอ่านคำอธิบายทันที</p>
+        </div>
+        <div id="quizScoreBadge" class="rounded-2xl bg-sky-100 text-sky-900 px-4 py-2 text-sm font-bold self-start sm:self-auto">
+          คะแนน: 0 / 5
+        </div>
+      </div>
+
+      <div id="quizContainer" class="space-y-4"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <p id="quizSummaryText" class="text-sm text-slate-600">ตอบให้ครบทั้ง 5 ข้อเพื่อดูสรุปผลการทบทวน</p>
+        <button
+          type="button"
+          id="resetQuizBtn"
+          class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-4 py-2.5 transition cursor-pointer"
+        >
+          รีเซ็ตแบบทดสอบ
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sky-100 bg-white py-6 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <p>สื่อการสอนภาษาไทย: การใช้ยาพ่นจมูกอย่างถูกต้อง</p>
+      <p>ออกแบบสำหรับผู้ป่วยทั่วไปและนักศึกษาสายสุขภาพ • รองรับการพิมพ์ PDF</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. ข้อมูลขั้นตอนการใช้ยาพ่นจมูก (8 ขั้นตอน)
+    // ==========================================
+    const STEPS = [
+      {
+        title: "1. ล้างมือให้สะอาด",
+        desc: "ล้างมือด้วยสบู่และน้ำสะอาดอย่างน้อย 20 วินาที หรือใช้เจลแอลกอฮอล์ก่อนจับขวดยา เพื่อลดความเสี่ยงในการนำเชื้อโรคเข้าสู่โพรงจมูก",
+        tip: "ควรล้างมือให้แห้งก่อนหยิบขวดสเปรย์เพื่อไม่ให้ขวดลื่นหลุดมือ"
+      },
+      {
+        title: "2. สั่งน้ำมูกเบา ๆ",
+        desc: "สั่งน้ำมูกเบา ๆ ทีละข้างเพื่อเคลียร์เมือกและสิ่งคัดค้านออกจากโพรงจมูก ช่วยให้ละอองยาเข้าถึงเยื่อบุจมูกได้ดียิ่งขึ้น",
+        tip: "หลีกเลี่ยงการสั่งน้ำมูกแรงเกินไปเพราะอาจดันเชื้อโรคเข้าสู่ท่อหูชั้นกลาง"
+      },
+      {
+        title: "3. เขย่าขวดและเตรียมหัวพ่น (Priming)",
+        desc: "เปิดฝาและเขย่าขวดเบา ๆ ตามคำแนะนำบนฉลาก หากเป็นขวดใหม่หรือไม่ได้ใช้นาน ให้ทดลองพ่นในอากาศจนละอองสม่ำเสมอ",
+        tip: "ยาแขวนตะกอนสเตียรอยด์จำเป็นต้องเขย่าเพื่อให้ตัวยากระจายตัวสม่ำเสมอ"
+      },
+      {
+        title: "4. ก้มศีรษะเล็กน้อย",
+        desc: "ยืนหรือนั่งตัวตรง แล้วก้มศีรษะลงเล็กน้อย (ประมาณ 10–15 องศา) ห้ามเงยหน้าขึ้นเด็ดขาด",
+        tip: "การก้มศีรษะเล็กน้อยช่วยให้ยาค้างอยู่บนเยื่อบุจมูกแทนที่จะไหลลงคอ"
+      },
+      {
+        title: "5. กำหนดทิศทางปลายขวดให้ถูกต้อง",
+        desc: "สอดปลายขวดเข้าที่รูจมูกอย่างนุ่มนวล โดยใช้มือข้างตรงข้ามกับรูจมูกที่พ่น แล้วชี้ปลายขวดไปทางหางตาหรือผนังจมูกด้านนอก",
+        tip: "ห้ามชี้ปลายขวดตรงไปที่ผนังกั้นกลางจมูก (Septum) เพราะเสี่ยงเลือดกำเดาไหล"
+      },
+      {
+        title: "6. หายใจเข้าเบา ๆ พร้อมกดพ่น",
+        desc: "เริ่มหายใจเข้าทางจมูกเบา ๆ พร้อมกดบ่าขวดพ่นยาตามจำนวนครั้งที่แพทย์หรือเภสัชกรกำหนด จากนั้นหายใจออกทางปาก",
+        tip: "ไม่ควรสูดแรงเหมือนดมกลิ่นแรง ๆ เพราะจะดึงยาลงลำคอ"
+      },
+      {
+        title: "7. ทำซ้ำอีกข้างหากได้รับคำสั่ง",
+        desc: "หากต้องพ่นทั้งสองข้าง ให้ทำซ้ำขั้นตอนที่ 4–6 กับรูจมูกอีกข้าง โดยรอช่วงเวลาสั้น ๆ ตามฉลากยา",
+        tip: "หากพ่น 2 ครั้งต่อข้าง ควรเว้นระยะหรือสลับข้างตามคำแนะนำเฉพาะยา"
+      },
+      {
+        title: "8. เช็ดทำความสะอาดปลายขวดและปิดฝา",
+        desc: "เช็ดปลายขวดด้วยกระดาษทิชชูที่สะอาดและแห้ง แล้วปิดฝาให้สนิท หลีกเลี่ยงการล้างหัวพ่นด้วยน้ำเว้นแต่ฉลากระบุ",
+        tip: "หลังพ่นเสร็จอาจหลีกเลี่ยงการสั่งน้ำมูกทันทีอย่างน้อย 10–15 นาที"
+      }
+    ];
+
+    let currentStepIndex = 0;
+
+    function renderSteps() {
+      const step = STEPS[currentStepIndex];
+      document.getElementById("stepCounter").textContent = `ขั้นตอนที่ ${currentStepIndex + 1} / ${STEPS.length}`;
+      document.getElementById("stepProgressBar").style.width = `${((currentStepIndex + 1) / STEPS.length) * 100}%`;
+      document.getElementById("stepBadge").textContent = String(currentStepIndex + 1);
+      document.getElementById("stepTitle").textContent = step.title;
+      document.getElementById("stepDesc").textContent = step.desc;
+      document.getElementById("stepTip").textContent = step.tip;
+
+      document.getElementById("prevStepBtn").disabled = currentStepIndex === 0;
+      document.getElementById("nextStepBtn").disabled = currentStepIndex === STEPS.length - 1;
+
+      const pillsContainer = document.getElementById("stepPills");
+      pillsContainer.innerHTML = "";
+      STEPS.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = `ขั้น ${idx + 1}`;
+        btn.className = idx === currentStepIndex
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white cursor-pointer"
+          : "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-900 transition cursor-pointer";
+        btn.addEventListener("click", () => {
+          currentStepIndex = idx;
+          renderSteps();
+        });
+        pillsContainer.appendChild(btn);
+      });
+
+      const grid = document.getElementById("allStepsGrid");
+      const printList = document.getElementById("printStepsList");
+      grid.innerHTML = "";
+      printList.innerHTML = "";
+
+      STEPS.forEach((item, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `text-left rounded-xl p-3.5 border transition cursor-pointer ${
+          idx === currentStepIndex
+            ? "bg-teal-50/90 border-teal-400 ring-1 ring-teal-400"
+            : "bg-white border-slate-200 hover:border-sky-300"
+        }`;
+        card.innerHTML = `
+          <p class="text-xs font-bold text-teal-800">${item.title}</p>
+          <p class="text-xs text-slate-600 mt-1 line-clamp-2">${item.desc}</p>
+        `;
+        card.addEventListener("click", () => {
+          currentStepIndex = idx;
+          renderSteps();
+        });
+        grid.appendChild(card);
+
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${item.title}:</strong> ${item.desc}`;
+        printList.appendChild(li);
+      });
+    }
+
+    document.getElementById("prevStepBtn").addEventListener("click", () => {
+      if (currentStepIndex > 0) {
+        currentStepIndex--;
+        renderSteps();
+      }
+    });
+
+    document.getElementById("nextStepBtn").addEventListener("click", () => {
+      if (currentStepIndex < STEPS.length - 1) {
+        currentStepIndex++;
+        renderSteps();
+      }
+    });
+
+    // ==========================================
+    // 2. การสลับมุมมองแผนภาพ SVG
+    // ==========================================
+    const diagramModes = {
+      both: {
+        showCorrect: true,
+        showWrong: true,
+        title: "คำอธิบายมุมมองเปรียบเทียบ",
+        text: "ใช้มือข้างตรงข้ามกับรูจมูกที่พ่น (เช่น ใช้มือขวาพ่นรูจมูกซ้าย) จะช่วยให้ปลายขวดเอียงเข้าหาผนังด้านนอกและหางตาได้ง่ายขึ้นโดยอัตโนมัติ"
+      },
+      correct: {
+        showCorrect: true,
+        showWrong: false,
+        title: "มุมมองแบบถูกต้อง (Recommended)",
+        text: "การชี้ปลายขวดไปทางหางตาหรือผนังจมูกด้านนอกช่วยให้ละอองยากระจายบนเยื่อบุจมูกได้กว้าง ลดการไหลลงคอ และลดความเสี่ยงการเกิดแผล"
+      },
+      wrong: {
+        showCorrect: false,
+        showWrong: true,
+        title: "มุมมองที่ควรหลีกเลี่ยง (Avoid)",
+        text: "การพ่นตรงเข้าหาผนังกั้นกลางจมูก (Nasal septum) ทำให้เยื่อบุบางเกิดการระคายเคือง แผลถลอก เลือดกำเดาไหล หรืออาจรุนแรงถึงผนังกั้นทะลุได้"
+      }
+    };
+
+    function setDiagramMode(modeKey) {
+      const cfg = diagramModes[modeKey];
+      const svg = document.getElementById("nasalSvg");
+      const correctPanel = document.getElementById("svgCorrectPanel");
+      const wrongPanel = document.getElementById("svgWrongPanel");
+
+      correctPanel.style.display = cfg.showCorrect ? "block" : "none";
+      wrongPanel.style.display = cfg.showWrong ? "block" : "none";
+
+      if (modeKey === "both") {
+        svg.setAttribute("viewBox", "0 0 760 360");
+        correctPanel.setAttribute("transform", "translate(0, 0)");
+        wrongPanel.setAttribute("transform", "translate(0, 0)");
+      } else if (modeKey === "correct") {
+        svg.setAttribute("viewBox", "0 0 386 360");
+        correctPanel.setAttribute("transform", "translate(0, 0)");
+      } else {
+        svg.setAttribute("viewBox", "0 0 386 360");
+        wrongPanel.setAttribute("transform", "translate(-374, 0)");
+      }
+
+      document.getElementById("diagramTitle").textContent = cfg.title;
+      document.getElementById("diagramText").textContent = cfg.text;
+
+      const activeBtnMap = {
+        both: "btnModeBoth",
+        correct: "btnModeCorrect",
+        wrong: "btnModeWrong"
+      };
+
+      document.querySelectorAll(".diagram-mode-btn").forEach((btn) => {
+        const isActive = btn.id === activeBtnMap[modeKey];
+        btn.className = isActive
+          ? "diagram-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-teal-800 shadow-sm transition cursor-pointer"
+          : "diagram-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      });
+    }
+
+    document.getElementById("btnModeBoth").addEventListener("click", () => setDiagramMode("both"));
+    document.getElementById("btnModeCorrect").addEventListener("click", () => setDiagramMode("correct"));
+    document.getElementById("btnModeWrong").addEventListener("click", () => setDiagramMode("wrong"));
+
+    // ==========================================
+    // 3. แบบทดสอบสั้น ๆ (Mini Quiz 5 ข้อ)
+    // ==========================================
+    const QUIZ_DATA = [
+      {
+        question: "1. ทิศทางปลายขวดสเปรย์พ่นจมูกที่ถูกต้องควรชี้ไปทางใด?",
+        options: [
+          "ชี้ตรงไปที่ผนังกั้นกลางจมูก",
+          "ชี้ไปทางหางตาหรือผนังจมูกด้านนอก",
+          "ชี้ขึ้นเพดานด้านบนสุดให้ลึกที่สุด"
+        ],
+        answer: 1,
+        explanation: "การชี้ไปทางหางตาหรือผนังด้านนอกช่วยให้ละอองยากระจายดีและลดความเสี่ยงเลือดกำเดาไหล"
+      },
+      {
+        question: "2. ข้อใดคือความเสี่ยงสำคัญของการใช้ยาพ่นจมูกหดหลอดเลือดติดต่อกันนานเกินไป?",
+        options: [
+          "เกิดภาวะคัดจมูกย้อนกลับ (Rebound congestion)",
+          "ทำให้การรับรสเค็มหายไปถาวร",
+          "ทำให้ขวดสเปรย์หมดอายุเร็วขึ้นทันที"
+        ],
+        answer: 0,
+        explanation: "ยาหดหลอดเลือดควรใช้ระยะสั้นตามคำแนะนำ หากใช้นานเกินไปอาจทำให้คัดจมูกหนักกว่าเดิม"
+      },
+      {
+        question: "3. ท่าศีรษะที่เหมาะสมขณะพ่นยาจมูกคือข้อใด?",
+        options: [
+          "เงยหน้าขึ้นให้สุดเพื่อให้ยาไหลลงคอ",
+          "ก้มศีรษะเล็กน้อยและหายใจเข้าเบา ๆ",
+          "เอียงศีรษะนอนราบกับพื้น"
+        ],
+        answer: 1,
+        explanation: "ก้มศีรษะเล็กน้อยช่วยให้ยาเกาะบนเยื่อบุจมูกได้ดี ไม่ไหลลงคอ"
+      },
+      {
+        question: "4. การใช้ขวดยาพ่นจมูกร่วมกับผู้อื่นมีผลเสียอย่างไร?",
+        options: [
+          "ประหยัดค่าใช้จ่ายและไม่มีความเสี่ยง",
+          "เพิ่มประสิทธิภาพการออกฤทธิ์ของสเตียรอยด์",
+          "เสี่ยงต่อการแพร่กระจายเชื้อโรคและติดเชื้อซ้ำ"
+        ],
+        answer: 2,
+        explanation: "ยาพ่นจมูกเป็นยาเฉพาะบุคคล ห้ามใช้ร่วมกับผู้อื่นเด็ดขาด"
+      },
+      {
+        question: "5. สเปรย์พ่นจมูกสเตียรอยด์มีลักษณะการออกฤทธิ์อย่างไร?",
+        options: [
+          "ลดการอักเสบในโพรงจมูก มักต้องใช้ต่อเนื่องจึงเห็นผลเต็มที่",
+          "ออกฤทธิ์ภายใน 5 วินาทีและห้ามใช้เกิน 3 วัน",
+          "ใช้แทนการดื่มน้ำเมื่อมีอาการคอแห้ง"
+        ],
+        answer: 0,
+        explanation: "สเตียรอยด์พ่นจมูกออกฤทธิ์ต้านการอักเสบ เช่น ภูมิแพ้หรือริดสีดวงจมูก จึงต้องใช้อย่างสม่ำเสมอตามแพทย์สั่ง"
+      }
+    ];
+
+    const userAnswers = new Array(QUIZ_DATA.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      let score = 0;
+      let answeredCount = 0;
+
+      QUIZ_DATA.forEach((item, qIdx) => {
+        const selected = userAnswers[qIdx];
+        const isAnswered = selected !== null;
+        if (isAnswered) {
+          answeredCount++;
+          if (selected === item.answer) score++;
+        }
+
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3";
+
+        const title = document.createElement("p");
+        title.className = "font-bold text-slate-900 text-sm sm:text-base";
+        title.textContent = item.question;
+        card.appendChild(title);
+
+        const optionsWrap = document.createElement("div");
+        optionsWrap.className = "grid grid-cols-1 gap-2";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let styleClass = "w-full text-left rounded-xl border px-4 py-2.5 text-sm transition cursor-pointer ";
+
+          if (!isAnswered) {
+            styleClass += "border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 text-slate-800";
+          } else if (optIdx === item.answer) {
+            styleClass += "border-teal-500 bg-teal-50 text-teal-950 font-semibold";
+          } else if (optIdx === selected) {
+            styleClass += "border-rose-400 bg-rose-50 text-rose-900 font-semibold";
+          } else {
+            styleClass += "border-slate-200 bg-white text-slate-400";
+          }
+
+          btn.className = styleClass;
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            userAnswers[qIdx] = optIdx;
+            renderQuiz();
+          });
+          optionsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optionsWrap);
+
+        if (isAnswered) {
+          const feedback = document.createElement("div");
+          const isCorrect = selected === item.answer;
+          feedback.className = `rounded-xl px-3.5 py-2.5 text-xs sm:text-sm ${
+            isCorrect ? "bg-teal-50 text-teal-900 border border-teal-200" : "bg-rose-50 text-rose-900 border border-rose-200"
+          }`;
+          feedback.innerHTML = `<strong>${isCorrect ? "ถูกต้อง!" : "ยังไม่ถูก:"}</strong> ${item.explanation}`;
+          card.appendChild(feedback);
+        }
+
+        container.appendChild(card);
+      });
+
+      document.getElementById("quizScoreBadge").textContent = `คะแนน: ${score} / ${QUIZ_DATA.length}`;
+      const summary = document.getElementById("quizSummaryText");
+      if (answeredCount < QUIZ_DATA.length) {
+        summary.textContent = `ตอบแล้ว ${answeredCount} จาก ${QUIZ_DATA.length} ข้อ`;
+      } else if (score === QUIZ_DATA.length) {
+        summary.textContent = "ยอดเยี่ยม! เข้าใจหลักการใช้ยาพ่นจมูกครบถ้วนทุกข้อ";
+      } else {
+        summary.textContent = `ทบทวนเสร็จสิ้น ได้ ${score}/${QUIZ_DATA.length} คะแนน สามารถอ่านคำอธิบายหรือกดรีเซ็ตเพื่อลองใหม่ได้`;
+      }
+    }
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      userAnswers.fill(null);
+      renderQuiz();
+    });
+
+    // เริ่มต้นการทำงานเมื่อโหลดหน้าเสร็จ
+    renderSteps();
+    renderQuiz();
+  </script>
+</body>
+</html>
